@@ -147,7 +147,7 @@ MindScan is a **screening tool only** and is **not** a substitute for profession
 
 ## 👨‍💻 Developed By
 
-**[Your Name]**  
+**[Shaikh Mihammed Junaid Nayeem Sharif]**  
 B.Voc in AI & Data Science — Final Year  
 Anjuman-I-Islam's Abdul Razzak Kalsekar Polytechnic, New Panvel  
 Under the guidance of **Mr. Ali Karim**
