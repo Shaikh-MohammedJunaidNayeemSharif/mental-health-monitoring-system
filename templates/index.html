@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindScan – Mental Health Monitoring</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🧠 MindScan</a>
+      <div class="ms-auto">
+        <a href="/history" class="btn btn-outline-light btn-sm">📊 View History</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container text-center">
+      <div class="hero-badge mb-3">AI-Powered Mental Health Monitoring</div>
+      <h1 class="hero-title">How Are You Feeling Today?</h1>
+      <p class="hero-subtitle">
+        Share your thoughts in your own words. Our AI will analyze your emotional state
+        and provide instant, confidential feedback.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Card -->
+  <section class="main-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+          <div class="analysis-card card shadow-lg">
+            <div class="card-body p-4 p-md-5">
+              <h4 class="card-title mb-1">💬 Express Yourself</h4>
+              <p class="text-muted small mb-4">Share how you're feeling — in your own words, as freely as you like.</p>
+
+              <div class="mb-4">
+                <textarea id="inputText"
+                          class="form-control custom-textarea"
+                          rows="6"
+                          maxlength="2000"
+                          placeholder="I've been feeling really stressed lately. I can't sleep well and everything feels overwhelming..."></textarea>
+                <div class="d-flex justify-content-between mt-1">
+                  <small class="text-muted" id="charCount">0 / 2000 characters</small>
+                  <small class="text-muted">Minimum 10 characters</small>
+                </div>
+              </div>
+
+              <div class="d-grid">
+                <button id="analyzeBtn" class="btn btn-analyze btn-lg" onclick="analyzeText()">
+                  <span id="btnText">🔍 Analyze My Mental Health</span>
+                  <span id="btnLoader" class="d-none">
+                    <span class="spinner-border spinner-border-sm me-2"></span>Analyzing...
+                  </span>
+                </button>
+              </div>
+
+              <div id="errorMsg" class="alert alert-danger mt-3 d-none"></div>
+
+              <!-- Privacy Note -->
+              <div class="privacy-note mt-4">
+                <small>🔒 <strong>Privacy:</strong> Your text is processed securely and only anonymous results are stored. We do not collect personal information.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- How it works -->
+          <div class="how-it-works mt-5">
+            <h5 class="text-center fw-bold mb-4">How It Works</h5>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="step-card text-center p-3">
+                  <div class="step-icon">📝</div>
+                  <h6 class="fw-bold mt-2">1. Write</h6>
+                  <small class="text-muted">Type how you're feeling in your own words</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="step-card text-center p-3">
+                  <div class="step-icon">🤖</div>
+                  <h6 class="fw-bold mt-2">2. AI Analysis</h6>
+                  <small class="text-muted">BERT deep learning model analyzes your text</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="step-card text-center p-3">
+                  <div class="step-icon">📊</div>
+                  <h6 class="fw-bold mt-2">3. Get Results</h6>
+                  <small class="text-muted">Instant emotional state report with recommendations</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="disclaimer mt-4 text-center">
+            <small class="text-muted">
+              ⚠️ <strong>Disclaimer:</strong> MindScan is a screening tool only.
+              It is not a substitute for professional mental health diagnosis or treatment.
+              If you are in crisis, please call <strong>iCall: 9152987821</strong>.
+            </small>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result Modal -->
+  <div class="modal fade" id="resultModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">Your Mental Health Analysis</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Filled by JS -->
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">✏️ Analyze Again</button>
+          <a href="/history" class="btn btn-primary">📊 View History</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer mt-5 py-4 text-center text-muted">
+    <small>
+      MindScan v1.0 &nbsp;|&nbsp; B.Voc AI&DS Final Year Project &nbsp;|&nbsp;
+      Built with Flask + BERT &nbsp;|&nbsp;
+      <a href="https://github.com/yourusername/mental-health-monitoring" target="_blank">GitHub</a>
+    </small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

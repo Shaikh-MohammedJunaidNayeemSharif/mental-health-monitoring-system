@@ -1,0 +1,172 @@
+/* ── Global ── */
+* { font-family: 'Poppins', sans-serif; }
+body { background: #F0F4FF; color: #333; }
+
+/* ── Navbar ── */
+.bg-primary-custom { background: linear-gradient(135deg, #1F3864 0%, #2E75B6 100%) !important; }
+.navbar-brand { font-size: 1.3rem; letter-spacing: 0.5px; }
+
+/* ── Hero ── */
+.hero-section {
+  background: linear-gradient(135deg, #1F3864 0%, #2E75B6 60%, #4A90D9 100%);
+  color: white;
+  padding: 60px 0 80px;
+  clip-path: ellipse(100% 90% at 50% 10%);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(10px);
+}
+.hero-title { font-size: 2.5rem; font-weight: 700; margin: 15px 0; }
+.hero-subtitle { font-size: 1.05rem; opacity: 0.85; max-width: 550px; margin: 0 auto; }
+
+/* ── Main Section ── */
+.main-section { margin-top: -40px; padding-bottom: 60px; }
+
+/* ── Analysis Card ── */
+.analysis-card {
+  border: none;
+  border-radius: 20px;
+  background: white;
+}
+.card-title { font-size: 1.3rem; font-weight: 600; color: #1F3864; }
+
+.custom-textarea {
+  border: 2px solid #E0E8F5;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  padding: 15px;
+  transition: border-color 0.3s;
+  resize: vertical;
+  min-height: 140px;
+}
+.custom-textarea:focus {
+  border-color: #2E75B6;
+  box-shadow: 0 0 0 0.2rem rgba(46,117,182,0.15);
+}
+
+.btn-analyze {
+  background: linear-gradient(135deg, #1F3864, #2E75B6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 14px;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+.btn-analyze:hover {
+  background: linear-gradient(135deg, #2E75B6, #1F3864);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46,117,182,0.3);
+}
+
+.privacy-note {
+  background: #F8F9FF;
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: #666;
+  font-size: 0.82rem;
+}
+
+/* ── How it Works ── */
+.step-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+.step-card:hover { transform: translateY(-3px); }
+.step-icon { font-size: 2rem; }
+
+/* ── Disclaimer ── */
+.disclaimer {
+  background: #FFF8E1;
+  border: 1px solid #FFE082;
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+
+/* ── Modal Result ── */
+.result-emotion-badge {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.badge-normal     { background: #D4EDDA; color: #155724; }
+.badge-mild       { background: #FFF3CD; color: #856404; }
+.badge-moderate   { background: #FFE5B4; color: #7A4F00; }
+.badge-severe     { background: #F8D7DA; color: #721C24; }
+
+.confidence-ring {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 700;
+  margin: 0 auto;
+  border: 6px solid;
+}
+.ring-green   { border-color: #28A745; color: #28A745; }
+.ring-yellow  { border-color: #FFC107; color: #FFC107; }
+.ring-amber   { border-color: #FD7E14; color: #FD7E14; }
+.ring-red     { border-color: #DC3545; color: #DC3545; }
+
+.score-bar-label { font-size: 0.8rem; font-weight: 500; }
+.score-bar { height: 8px; border-radius: 4px; }
+
+.helpline-card {
+  background: #FFF3F3;
+  border: 1px solid #FFCDD2;
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+.helpline-number { font-size: 1.2rem; font-weight: 700; color: #DC3545; }
+
+.advice-box {
+  background: #F0F9FF;
+  border-left: 4px solid #2E75B6;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.9rem;
+}
+
+/* ── History Page ── */
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.stat-number { font-size: 2rem; font-weight: 700; color: #1F3864; }
+
+.emotion-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.emotion-normal              { background: #D4EDDA; color: #155724; }
+.emotion-mild_anxiety        { background: #FFF3CD; color: #856404; }
+.emotion-moderate_depression { background: #FFE5B4; color: #7A4F00; }
+.emotion-severe_distress     { background: #F8D7DA; color: #721C24; }
+
+/* ── Footer ── */
+.footer { border-top: 1px solid #E0E8F5; background: white; }
+.footer a { color: #2E75B6; text-decoration: none; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero-title { font-size: 1.8rem; }
+  .hero-section { padding: 40px 0 60px; }
+}
